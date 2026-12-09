@@ -1,69 +1,46 @@
-# CMOS Inverter Design & Verification (SKY130A)
+# CMOS Inverter Implementation and Physical Verification Using SKY130A
 
-## 📌 Overview
+## Overview
 
-This repository documents the end-to-end custom IC design and physical verification of a standard CMOS inverter built with the **SkyWater 130nm (SKY130A) open-source PDK**. The workflow spans transistor-level schematic capture, transient simulation, custom layout, Design Rule Check (DRC), and Layout Versus Schematic (LVS) verification using open-source EDA tools.
+This project focuses on the design, simulation, layout implementation, and physical verification of a CMOS inverter using the **SkyWater 130nm (SKY130A) open-source Process Design Kit (PDK)**.
 
-## 🎯 Goals
+The complete design process is carried out using open-source VLSI tools, starting from transistor-level schematic development and circuit simulation to physical layout creation and verification through Design Rule Check (DRC) and Layout Versus Schematic (LVS).
 
-- Build a CMOS inverter using complementary PMOS and NMOS devices.
-- Capture and review the transistor-level circuit schematic.
-- Run transient simulations to verify logical inversion through input/output waveforms.
-- Draw the physical layout following SKY130A foundry design rules.
-- Run DRC to confirm the layout is free of geometric rule violations.
-- Run LVS to confirm the extracted layout netlist matches the original schematic.
+## Project Objectives
 
-## 🛠️ Toolchain & Environment
+- Implement a CMOS inverter using complementary PMOS and NMOS transistors.
+- Develop the circuit schematic at the transistor level.
+- Analyze inverter functionality through transient analysis and waveform observation.
+- Create a physical layout based on SKY130A technology specifications.
+- Check layout compliance using Design Rule Check (DRC).
+- Verify the consistency between the schematic and physical layout using LVS.
 
-- **OS:** Ubuntu Linux (running in Oracle VirtualBox)
-- **Process Design Kit:** SKY130A
-- **Schematic Capture:** Xschem
-- **Circuit Simulator:** Ngspice
-- **Layout & DRC:** Magic VLSI
+## Tools and Technologies
+
+- **Operating System:** Ubuntu Linux (Oracle VirtualBox)
+- **Technology Node:** SkyWater 130nm (SKY130A)
+- **Schematic Design:** Xschem
+- **Circuit Simulation:** Ngspice
+- **Layout Design and DRC:** Magic VLSI
 - **LVS Verification:** Netgen
 
-## ⚙️ Design Flow
+## Implementation Methodology
 
-1. **Schematic Capture:** Construct the CMOS inverter schematic in Xschem with PMOS and NMOS transistors.
-2. **Simulation:** Stimulate the input and verify the inverted output response in Ngspice.
-3. **Physical Layout:** Draft the inverter layout in Magic according to SKY130A layer and spacing rules.
-4. **DRC Check:** Validate the layout geometry against foundry rules using Magic DRC.
-5. **LVS Check:** Extract the layout netlist and compare it against the schematic netlist in Netgen.
+1. **Circuit Design:** Designed the CMOS inverter circuit in Xschem by connecting PMOS and NMOS transistors in the required configuration.
 
-## 📸 Results & Screenshots
+2. **Functional Simulation:** Applied an input signal and performed transient analysis using Ngspice to examine the corresponding output response and confirm inverter operation.
 
-The files below capture the outputs from each stage of the flow:
+3. **Layout Development:** Implemented the physical representation of the inverter in Magic VLSI while following the SKY130A technology specifications.
 
-| File | Purpose |
-|---|---|
-| `inverter_schematic.png` | Transistor-level CMOS inverter schematic |
-| `layout.png` | Custom physical layout in Magic |
-| `waveform.png` | Input vs. output transient simulation waveforms |
-| `drc_result.png` | Clean DRC verification output |
-| `lvs_result.png` | Netgen LVS netlist match report |
+4. **Design Rule Verification:** Executed DRC checks in Magic to identify and eliminate any layout geometry or spacing violations.
 
-*Note: Replace the example filenames above with the actual image filenames uploaded to your repository.*
+5. **Schematic-to-Layout Comparison:** Used Netgen to extract and compare the layout netlist with the reference schematic netlist to ensure design consistency.
 
-## ✅ Verification Status
 
-- **Schematic:** Completed and verified.
-- **Simulation:** Correct inversion confirmed via transient waveforms.
-- **DRC:** Passed with 0 design-rule violations.
-- **LVS:** Passed with netlists matching uniquely.
 
-## 📚 Takeaways
+## Project Outcomes
 
-- Understanding CMOS inverter switching behavior at the transistor level.
-- Hands-on experience with schematic capture and SPICE simulation.
-- Drawing custom IC layouts using open-source EDA tools.
-- Performing physical verification (DRC and LVS) on custom cells.
-
-## 🚀 Next Steps
-
-- Optimize transistor sizing (W/L ratios) for balanced rise and fall times.
-- Measure propagation delay, rise/fall times, and power dissipation.
-- Perform post-layout simulation with extracted parasitic capacitances.
-
-## 📄 License
-
-Created for academic and learning purposes. Please refer to the individual licenses of the SKY130A PDK and the open-source EDA tools used.
+- **Schematic Design:** Successfully created and checked the transistor-level circuit.
+- **Simulation:** Verified the inverter's logical operation through input and output waveforms.
+- **DRC Verification:** Achieved a clean layout with zero reported design-rule violations.
+- **LVS Verification:** Obtained a successful match between the schematic and extracted layout netlists.
